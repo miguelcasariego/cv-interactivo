@@ -1,0 +1,56 @@
+DATOS BÁSICOS
+Nombre: Miguel Casariego
+Titular: Estudiante de Business Administration & Data Science (ESIC) | Datos, IA y negocio
+Ciudad: Madrid, España
+LinkedIn: https://www.linkedin.com/in/miguel-casariego-navarro-152460220/
+GitHub: https://github.com/miguelcasariego
+Email: miguelcasariegon@gmail.com
+
+RESUMEN
+Estudiante de doble titulación en Business Administration and Management y Data Science en ESIC (2022-2027), con perfil híbrido entre negocio y tecnología. Tiene experiencia internacional (Erasmus en KEDGE Business School, Burdeos), prácticas en operaciones y atención al cliente en una startup biotecnológica y certificaciones de Microsoft en Azure, seguridad y Excel. Le interesa aplicar los datos y la inteligencia artificial a problemas reales de empresa.
+
+FORMACIÓN ACADÉMICA
+- Doble grado en Business Administration and Management y Data Science — ESIC University, Madrid (2022-2027).
+  Asignaturas relevantes: Inteligencia Artificial y Redes Neuronales; Aplicaciones Big Data.
+- Erasmus en KEDGE Business School, Burdeos, Francia (curso 2024-2025).
+
+EXPERIENCIA PROFESIONAL
+- Prácticas en 24Genetics (Madrid), enero-junio 2026 (500 horas). Startup de tests genéticos directos al consumidor.
+  · Operaciones: registro de muestras, preparación de lotes y gestión de envíos internacionales (FileMaker, Amphora, DHL, FedEx, USPS).
+  · Atención al cliente B2C y B2B.
+  · Investigación de mercado para el lanzamiento de la plataforma DNA Family Matching.
+- Azafato en FITUR (Feria Internacional de Turismo, Madrid), 2023. Atención al público en un evento internacional.
+
+HABILIDADES TÉCNICAS
+- Datos y machine learning: Python, pandas, scikit-learn, limpieza y enriquecimiento de datos, Random Forest, modelos de clasificación, metodología CRISP-DM.
+- Desarrollo y cloud: APIs REST con FastAPI (operaciones CRUD), Docker, Google Colab, ngrok, Git y GitHub, fundamentos de Microsoft Azure.
+- Automatización e IA: n8n, agentes conversacionales con IA, integración de APIs.
+- Herramientas de negocio: Microsoft Excel (certificado), FileMaker.
+
+PROYECTOS
+1) Predicción de cancelaciones de reservas hoteleras (asignatura Aplicaciones Big Data): pipeline completo de machine learning con CRISP-DM. Limpieza y enriquecimiento del dataset Hotel Booking Demand (Kaggle), clasificador Random Forest y despliegue del modelo como API REST con FastAPI (CRUD completo) desde Google Colab, expuesta con ngrok. Entregado con Dockerfile y defensa oral. Tecnologías: Python, scikit-learn, pandas, FastAPI, Docker, Colab, ngrok.
+2) Detección de fraude con tarjeta de crédito (trabajo académico en equipo): comparativa de modelos de clasificación para detectar transacciones fraudulentas. Su parte: elección del modelo, ajuste del umbral de decisión, resultados en test, limitaciones y conclusiones.
+3) Agente de voz telefónico para pequeños negocios (emprendimiento propio): agente de IA que contesta llamadas y gestiona citas, orientado a peluquerías y barberías de Madrid. Ha preparado la demo y la estrategia de prospección comercial. Tecnologías: n8n, agentes de voz con IA. Estado: en fase de comercialización.
+
+IDIOMAS
+- Español: nativo
+- Inglés: B2
+
+CERTIFICACIONES (Certiport / Microsoft)
+- Microsoft Certified: Azure Fundamentals (AZ-900) — mayo 2026.
+- Microsoft Certified: Security, Compliance, and Identity Fundamentals (SC-900) — noviembre 2026.
+- Microsoft Office Specialist: Excel (Office 2019) — abril 2023.
+
+HABILIDADES BLANDAS
+- Trabajo en equipo en proyectos académicos, también en entorno internacional (Erasmus).
+- Adaptabilidad: en la startup combinó operaciones, soporte y estudio de mercado.
+- Atención al cliente y comunicación con público (24Genetics, FITUR).
+- Aprendizaje autónomo de herramientas técnicas (Python, APIs, cloud, automatización).
+
+DISPONIBILIDAD
+- Jornada: prácticas
+- Modalidad: flexible: presencial en Madrid / híbrido / remoto
+- Incorporación: inmediata
+
+QUÉ BUSCA
+Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a operaciones, consultoría o producto digital.
