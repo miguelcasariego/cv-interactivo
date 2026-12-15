@@ -28,9 +28,10 @@ HABILIDADES TÉCNICAS
 - Herramientas de negocio: Microsoft Excel (certificado), FileMaker.
 
 PROYECTOS
-1) Predicción de cancelaciones de reservas hoteleras (asignatura Aplicaciones Big Data): pipeline completo de machine learning con CRISP-DM. Limpieza y enriquecimiento del dataset Hotel Booking Demand (Kaggle), clasificador Random Forest y despliegue del modelo como API REST con FastAPI (CRUD completo) desde Google Colab, expuesta con ngrok. Entregado con Dockerfile y defensa oral. Tecnologías: Python, scikit-learn, pandas, FastAPI, Docker, Colab, ngrok.
-2) Detección de fraude con tarjeta de crédito (trabajo académico en equipo): comparativa de modelos de clasificación para detectar transacciones fraudulentas. Su parte: elección del modelo, ajuste del umbral de decisión, resultados en test, limitaciones y conclusiones.
-3) Agente de voz telefónico para pequeños negocios (emprendimiento propio): agente de IA que contesta llamadas y gestiona citas, orientado a peluquerías y barberías de Madrid. Ha preparado la demo y la estrategia de prospección comercial. Tecnologías: n8n, agentes de voz con IA. Estado: en fase de comercialización.
+1) Agente de IA para Instagram (emprendimiento propio): agente creado con n8n que responde automáticamente los mensajes de Instagram de un negocio y gestiona sus reservas. Objetivo: venderlo a negocios locales. Tecnologías: n8n, API de Instagram, IA generativa. Estado: demo funcional, en fase de comercialización.
+2) Predicción de cancelaciones de reservas hoteleras (asignatura Aplicaciones Big Data): pipeline completo de machine learning con CRISP-DM. Limpieza y enriquecimiento del dataset Hotel Booking Demand (Kaggle), clasificador Random Forest y despliegue del modelo como API REST con FastAPI (CRUD completo) desde Google Colab, expuesta con ngrok. Entregado con Dockerfile y defensa oral. Tecnologías: Python, scikit-learn, pandas, FastAPI, Docker, Colab, ngrok.
+3) Detección de fraude con tarjeta de crédito (trabajo académico en equipo): comparativa de modelos de clasificación para detectar transacciones fraudulentas. Su parte: elección del modelo, ajuste del umbral de decisión, resultados en test, limitaciones y conclusiones.
+4) Agente de voz telefónico para pequeños negocios (emprendimiento propio): agente de IA que contesta llamadas y gestiona citas, orientado a peluquerías y barberías de Madrid. Ha preparado la demo y la estrategia de prospección comercial. Tecnologías: ElevenLabs (agente de voz). Estado: en fase de comercialización.
 
 IDIOMAS
 - Español: nativo
