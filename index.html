@@ -862,11 +862,74 @@
       overflow: hidden;
     }
 
-    /* Panel de configuración de API Key */
+    /* Ventana modal de configuración de API Key */
+    .api-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .api-modal-backdrop[hidden] {
+      display: none;
+    }
+
     .api-panel {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 22px 24px;
+    }
+
+    .api-panel-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .api-modal-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .api-modal-close:hover {
       background: var(--surface-subtle);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 24px;
+      color: var(--text-primary);
+    }
+
+    .api-modal-notice {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .api-modal-notice[hidden] {
+      display: none;
     }
 
     .api-panel-top {
@@ -1059,6 +1122,31 @@
     .btn-sm {
       padding: 7px 12px;
       font-size: 12.5px;
+    }
+
+    .chat-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-gear {
+      padding: 7px 10px;
+      gap: 6px;
+    }
+
+    .gear-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94A3B8;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .gear-status-dot.is-saved {
+      background: #16A34A;
     }
 
     /* Mensajes del chat */
@@ -2028,47 +2116,6 @@
         </div>
 
         <div class="chat-shell">
-          <!-- 6. Panel de configuración de API Key -->
-          <div class="api-panel">
-            <div class="api-panel-top">
-              <div class="api-panel-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-                <span>Configuración de API Key de Gemini</span>
-              </div>
-              <span id="key-status-badge" class="key-status" role="status" aria-live="polite">
-                <span class="key-status-dot" aria-hidden="true"></span>
-                <span id="key-status-text">Sin clave</span>
-              </span>
-            </div>
-
-            <form id="api-key-form" class="api-form" autocomplete="off">
-              <div class="api-input-wrap">
-                <label class="skip-link" for="api-key-input">API Key de Gemini</label>
-                <input
-                  type="password"
-                  id="api-key-input"
-                  class="api-input"
-                  placeholder="Pega aquí tu API Key de Gemini…"
-                  autocomplete="off"
-                  spellcheck="false"
-                  aria-label="API Key de Gemini"
-                />
-                <button type="button" id="btn-toggle-key" class="toggle-visibility" aria-label="Mostrar u ocultar clave" title="Mostrar u ocultar clave">
-                  <svg id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </button>
-              </div>
-              <div class="api-actions">
-                <button type="submit" id="btn-save-key" class="btn btn-primary">Guardar</button>
-                <button type="button" id="btn-clear-key" class="btn btn-secondary">Borrar</button>
-              </div>
-            </form>
-
-            <p class="api-hint">
-              Tu clave se guarda solo en el <code>localStorage</code> de tu navegador y se envía directamente a Google Gemini en la cabecera <code>x-goog-api-key</code>. Puedes generar una en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
-            </p>
-            <div id="api-feedback" class="api-feedback" role="status" aria-live="polite"></div>
-          </div>
-
           <!-- Cabecera de conversación -->
           <div class="chat-bar">
             <div class="chat-identity">
@@ -2080,7 +2127,69 @@
                 <div class="chat-identity-sub">Impulsado por <span id="chat-model-name">gemini-3.5-flash-lite</span> · Contexto cargado desde perfil_cv.txt</div>
               </div>
             </div>
-            <button type="button" id="btn-reset-chat" class="btn btn-ghost btn-sm">Reiniciar chat</button>
+            <div class="chat-bar-actions">
+              <button
+                type="button"
+                id="btn-open-api-modal"
+                class="btn btn-ghost btn-sm btn-gear"
+                title="Configurar API Key"
+                aria-label="Configurar API Key"
+                aria-haspopup="dialog"
+                aria-controls="api-modal-backdrop"
+              >
+                <span aria-hidden="true">⚙️</span>
+                <span id="gear-status-dot" class="gear-status-dot" aria-hidden="true"></span>
+              </button>
+              <button type="button" id="btn-reset-chat" class="btn btn-ghost btn-sm">Reiniciar chat</button>
+            </div>
+          </div>
+
+          <!-- 6. Modal oculto por defecto para configuración de API Key -->
+          <div id="api-modal-backdrop" class="api-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="api-modal-title" hidden>
+            <div class="api-panel">
+              <div class="api-panel-top">
+                <div class="api-panel-title" id="api-modal-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                  <span>Configuración de API Key de Gemini</span>
+                </div>
+                <div class="api-panel-head-right">
+                  <span id="key-status-badge" class="key-status" role="status" aria-live="polite">
+                    <span class="key-status-dot" aria-hidden="true"></span>
+                    <span id="key-status-text">Sin clave</span>
+                  </span>
+                  <button type="button" id="btn-close-api-modal" class="api-modal-close" aria-label="Cerrar configuración" title="Cerrar">&times;</button>
+                </div>
+              </div>
+
+              <div id="api-modal-notice" class="api-modal-notice" role="status" aria-live="polite" hidden></div>
+
+              <form id="api-key-form" class="api-form" autocomplete="off">
+                <div class="api-input-wrap">
+                  <label class="skip-link" for="api-key-input">API Key de Gemini</label>
+                  <input
+                    type="password"
+                    id="api-key-input"
+                    class="api-input"
+                    placeholder="Pega aquí tu API Key de Gemini…"
+                    autocomplete="off"
+                    spellcheck="false"
+                    aria-label="API Key de Gemini"
+                  />
+                  <button type="button" id="btn-toggle-key" class="toggle-visibility" aria-label="Mostrar u ocultar clave" title="Mostrar u ocultar clave">
+                    <svg id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div class="api-actions">
+                  <button type="submit" id="btn-save-key" class="btn btn-primary">Guardar</button>
+                  <button type="button" id="btn-clear-key" class="btn btn-secondary">Borrar</button>
+                </div>
+              </form>
+
+              <p class="api-hint">
+                Tu clave se guarda solo en el <code>localStorage</code> de tu navegador y se envía directamente a Google Gemini en la cabecera <code>x-goog-api-key</code>. Puedes generar una en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>.
+              </p>
+              <div id="api-feedback" class="api-feedback" role="status" aria-live="polite"></div>
+            </div>
           </div>
 
           <!-- Historial de mensajes -->
@@ -2351,6 +2460,11 @@ Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a opera
       /* =====================================================================
          Panel de configuración de API Key (localStorage)
       ===================================================================== */
+      const apiModalBackdrop = document.getElementById('api-modal-backdrop');
+      const apiModalNotice = document.getElementById('api-modal-notice');
+      const btnOpenApiModal = document.getElementById('btn-open-api-modal');
+      const btnCloseApiModal = document.getElementById('btn-close-api-modal');
+      const gearStatusDot = document.getElementById('gear-status-dot');
       const apiKeyForm = document.getElementById('api-key-form');
       const apiKeyInput = document.getElementById('api-key-input');
       const btnClearKey = document.getElementById('btn-clear-key');
@@ -2358,6 +2472,42 @@ Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a opera
       const keyStatusBadge = document.getElementById('key-status-badge');
       const keyStatusText = document.getElementById('key-status-text');
       const apiFeedback = document.getElementById('api-feedback');
+
+      function openApiModal(noticeMessage) {
+        if (noticeMessage) {
+          apiModalNotice.textContent = noticeMessage;
+          apiModalNotice.hidden = false;
+        } else {
+          apiModalNotice.textContent = '';
+          apiModalNotice.hidden = true;
+        }
+        apiModalBackdrop.hidden = false;
+        apiKeyInput.focus();
+      }
+
+      function closeApiModal() {
+        apiModalBackdrop.hidden = true;
+        apiModalNotice.textContent = '';
+        apiModalNotice.hidden = true;
+      }
+
+      btnOpenApiModal.addEventListener('click', function () {
+        openApiModal('');
+      });
+
+      btnCloseApiModal.addEventListener('click', closeApiModal);
+
+      apiModalBackdrop.addEventListener('click', function (e) {
+        if (e.target === apiModalBackdrop) {
+          closeApiModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !apiModalBackdrop.hidden) {
+          closeApiModal();
+        }
+      });
 
       let feedbackTimer = null;
       function setApiFeedback(message) {
@@ -2383,6 +2533,9 @@ Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a opera
         const hasKey = key.length > 0;
         keyStatusBadge.classList.toggle('is-saved', hasKey);
         keyStatusText.textContent = hasKey ? 'Clave guardada' : 'Sin clave';
+        if (gearStatusDot) {
+          gearStatusDot.classList.toggle('is-saved', hasKey);
+        }
       }
 
       function initApiKeyPanel() {
@@ -2406,7 +2559,8 @@ Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a opera
           apiKeyInput.value = raw;
           apiKeyInput.type = 'password';
           updateKeyStatusUI();
-          setApiFeedback('Clave guardada en este navegador.');
+          closeApiModal();
+          showToast('API Key guardada en este navegador.');
         } catch (_err) {
           setApiFeedback('No se pudo acceder al almacenamiento local del navegador.');
         }
@@ -2615,9 +2769,9 @@ Un puesto que una negocio y tecnología: análisis de datos, IA aplicada a opera
         if (!apiKey) {
           showErrorBanner(
             'Falta la API Key de Gemini',
-            'Pega tu clave en el panel superior, pulsa «Guardar» y haz clic en «Reintentar».'
+            'Para usar el asistente, introduce tu API Key de Gemini y haz clic en «Reintentar».'
           );
-          apiKeyInput.focus();
+          openApiModal('Para usar el asistente, introduce tu API Key de Gemini');
           return;
         }
 
